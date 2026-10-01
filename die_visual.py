@@ -2,23 +2,25 @@ import plotly.express as px
 
 from die import Die
 
-die = Die()
+die_1 = Die()
+die_2 = Die()
 
 results = []
 for roll_num in range(1000):
-    result = die.roll()
+    result = die_1.roll() + die_2.roll()
     results.append(result)
     
     
 
 frequencies = []
-poss_results = range(1, die.num_sides + 1)
+max_result = die_1.num_sides + die_2.num_sides
+poss_results = range(2, max_result + 1)
 for value in poss_results:
     frequency = results.count(value)
     frequencies.append(frequency)    
     
 
-title = "Results of rolling one D6 1000 times"
+title = "Results of rolling two D6 dice 1000 times"
 labels = {'x': 'Result', 'y': 'Frequency'}   
 fig = px.bar(x=poss_results, y=frequencies, title=title, labels=labels)
 fig.show()

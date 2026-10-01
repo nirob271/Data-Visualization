@@ -23,4 +23,5 @@ for value in poss_results:
 title = "Results of rolling two D6 dice 1000 times"
 labels = {'x': 'Result', 'y': 'Frequency'}   
 fig = px.bar(x=poss_results, y=frequencies, title=title, labels=labels)
+fig.update_layout(xaxis=dict(dtick=1))
 fig.show()

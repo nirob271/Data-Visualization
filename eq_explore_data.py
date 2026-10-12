@@ -7,6 +7,10 @@ all_eq_data = json.loads(contents)
 
 
 
-path = Path('data/readable_eq_data.json')
-readable_contents = json.dumps(all_eq_data, indent=4)
-path.write_text(readable_contents)
+all_eq_dicts = all_eq_data['features']
+print(len(all_eq_dicts))
+
+
+# path = Path('data/readable_eq_data.json')
+# readable_contents = json.dumps(all_eq_data, indent=4)
+# path.write_text(readable_contents)

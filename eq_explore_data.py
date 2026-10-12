@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import plotly.express as px
 
 path = Path('data/eq_data_1_day_m1.json')
 contents = path.read_text()
@@ -23,3 +24,7 @@ print(mags[:10])
 print(lons[:10])
 print(lats[:10])
 
+
+title = 'Global Earthquakes'
+fig = px.scatter_geo(lat=lats, lon=lons, title=title)
+fig.show()

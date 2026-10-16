@@ -1,0 +1,22 @@
+from pathlib import Path
+import json
+import plotly.express as px
+
+path = Path('data/eq_data_30_day_m1.json')
+contents = path.read_text()
+all_eq_data = json.loads(contents)
+
+
+mags , lons , lats = [], [], []
+for eq_dict in all_eq_data['features']:
+    mag = eq_dict['properties']['mag']
+    lon = eq_dict['geometry']['coordinates'][0]
+    lat = eq_dict['geometry']['coordinates'][1]
+    mags.append(mag)
+    lons.append(lon)
+    lats.append(lat)
+
+
+title = 'Global Earthquakes'
+fig = px.scatter_geo(lat=lats, lon=lons, size=mags, title=title)
+fig.show()
